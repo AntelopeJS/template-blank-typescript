@@ -15,6 +15,7 @@
     "knip": "knip",
     "checks": "antelopejs-checks",
     "size": "antelopejs-check-size",
+    "postinstall": "agent-skills sync",
     "sync": "antelopejs-sync --profile template",
     "sync:check": "antelopejs-sync --profile template --check",
     "suppressions": "antelopejs-suppressions",
@@ -24,6 +25,7 @@
     "@antelopejs/interface-core": "~0.5.4"
   },
   "devDependencies": {
+    "@antelopejs/agent-skills": "0.11.3-next.142.gc98089b",
     "@antelopejs/core": "~1.25.0",
     "@antelopejs/tooling-configs": "~0.10.18",
     "@types/mocha": "^10.0.10",

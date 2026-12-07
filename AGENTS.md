@@ -2,6 +2,10 @@
 
 An AntelopeJS module in TypeScript, created from the Blank Typescript template (AntelopeJS/template-blank-typescript). `ajs project init` copies every file of the template except `.git` into the new project.
 
+## Skills
+
+The `@antelopejs/core` skills sync into `.claude/skills` and `.agents/skills` on `pnpm install` (run `/antelopejs:sync-skills` in an older project): start with the `antelopejs` skill.
+
 ## Layout
 
 - `src/index.ts` exports the `construct`, `start`, `stop` and `destroy` lifecycle hooks. `tsc` compiles `src/` into `dist/`, and `antelopeJs.baseUrl` in `package.json` points the runtime at `dist`.
