@@ -13,8 +13,8 @@ importers:
         version: 0.5.4
     devDependencies:
       '@antelopejs/agent-skills':
-        specifier: ~0.11.3
-        version: 0.11.3
+        specifier: ~0.12.0
+        version: 0.12.0
       '@antelopejs/core':
         specifier: ~1.25.0
         version: 1.25.5(mocha@12.0.3)
@@ -51,8 +51,8 @@ importers:
 
 packages:
 
-  '@antelopejs/agent-skills@0.11.3':
-    resolution: {integrity: sha512-VCPn9P2HXfEQWnL4quazlbxRqSvQPI7k2b6NhDENLD2Rqp30h1jsJGGKPajbN7/xtD0wff6nfLQi/A56ovlrIg==}
+  '@antelopejs/agent-skills@0.12.0':
+    resolution: {integrity: sha512-/4KRMiX+wypYbGy+sD8DP/Xizr5UyBN+yFnlmOwTNmo9gAFpzfomI16SGFWmlTU5VGTb+vALCVnJNQgWZBcCBA==}
     engines: {node: '>=20.19'}
     hasBin: true
 
@@ -1157,7 +1157,7 @@ packages:
 
 snapshots:
 
-  '@antelopejs/agent-skills@0.11.3': {}
+  '@antelopejs/agent-skills@0.12.0': {}
 
   '@antelopejs/core@1.25.5(mocha@12.0.3)':
     dependencies:
