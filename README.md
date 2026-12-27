@@ -47,6 +47,8 @@ npx @antelopejs/core project dev --watch
 
 The project builds the module with `tsc` and rebuilds it when a file of `src/` changes. `pnpm dev` runs the same command.
 
+The commands below use pnpm. If you chose npm or Yarn when you created the project, run the scripts with it, such as `npm run dev`: pnpm refuses to run in such a project. `--yes` chooses npm.
+
 | Command      | What it does                                                                             |
 | ------------ | ---------------------------------------------------------------------------------------- |
 | `pnpm dev`   | Runs the project in watch mode                                                           |
