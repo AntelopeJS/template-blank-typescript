@@ -1,6 +1,6 @@
 # antelopejs-module
 
-An AntelopeJS module in TypeScript, created from the Blank Typescript template (AntelopeJS/template-blank-typescript). `ajs project init` copies every file of the template except `.git` into the new project.
+An AntelopeJS module in TypeScript, created from the Blank Typescript template (AntelopeJS/template-blank-typescript). `ajs project init` copies the template into the new project without `.git`, `.agents`, `.claude/skills` and `renovate.json`.
 
 ## Skills
 
@@ -14,7 +14,7 @@ The `@antelopejs/core` skills sync into `.claude/skills` and `.agents/skills` on
 
 ## Versioning
 
-Every `@antelopejs/*` range stops below the next minor of its floor: `>=0.5.1 <0.6.0` on a 0.x package, `~1.23.3` on a 1.x one. The core loads one copy of each interface and refuses to start a module whose range excludes it, so keep `@antelopejs/interface-core` on the minor `@antelopejs/core` requires. The `dependency:ranges` step of `pnpm run checks` enforces the ranges.
+Every `@antelopejs/*` range stops below the next minor of its floor: `>=0.5.1 <0.6.0` on a 0.x package, `~1.23.3` on a 1.x one. The core loads one copy of each interface and refuses to start a module whose range excludes it, so keep `@antelopejs/interface-core` on the minor `@antelopejs/core` requires. `pnpm exec antelopejs-checks --registry` checks the ranges (step `dependency:ranges`). `pnpm run checks` and CI do not run that step.
 
 ## Tests
 
@@ -24,7 +24,7 @@ Every `@antelopejs/*` range stops below the next minor of its floor: `>=0.5.1 <0
 
 ## Guardrails setup
 
-- `pnpm run checks` needs a git repository: its `size`, `suppressions` and `sync:check` steps fail outside one. `ajs project init` creates one unless you decline or pass `--no-git-init`; then run `git init` first.
+- `pnpm run checks` needs a git repository: it stops before its first step outside one. `ajs project init` creates one unless you decline or pass `--no-git-init`; then run `git init` first.
 - `guardrails.suppressions.json` caps the lint directives, `@ts-expect-error` and `SAFETY:` comments; its numbers only go down. Fix the code rather than add a suppression.
 
 <!-- antelopejs-guardrails:start -->
