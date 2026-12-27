@@ -17,7 +17,7 @@ Once per checkout: `pnpm install --frozen-lockfile`. It needs Node 24 (`.nvmrc`)
 | --- | --- |
 | Any file | `pnpm exec oxlint <files>` and `pnpm exec oxfmt --check --no-error-on-unmatched-pattern <files>` on the files you changed. The flag lets the format check pass on files `oxfmt.config.ts` ignores, such as the skills under `.agents/skills`. |
 | `src/` | `pnpm run typecheck`, which runs on the whole project in about a second, then `pnpm test -f test/example.test.ts`. |
-| A test under `test/` | `pnpm test -f test/<name>.test.ts`. No type check covers `test/`, so read the test's output, not only its exit code. |
+| A test under `test/` | `pnpm run typecheck`, which covers `test/`, then `pnpm test -f test/<name>.test.ts`. |
 | `antelope.test.ts`, `tsconfig*.json`, `src/package.json` | `pnpm test -f test/example.test.ts`: it compiles the module, loads it in the core and runs the test against `dist`. |
 | A dependency in `package.json` | `pnpm install`, commit `pnpm-lock.yaml`, then `pnpm run knip` and `pnpm exec antelopejs-checks --registry`. Keep every `@antelopejs/*` range below the next minor of its floor, as `AGENTS.md` says. |
 | A lint directive, `@ts-expect-error` or `SAFETY:` comment | `pnpm run suppressions`. After you remove one, run `pnpm run suppressions:update` and commit `guardrails.suppressions.json`. |
@@ -28,7 +28,7 @@ Once per checkout: `pnpm install --frozen-lockfile`. It needs Node 24 (`.nvmrc`)
 
 - Tests: mocha through `ajs module test` (`@antelopejs/core` from the devDependencies), configured by `antelope.test.ts`. `-f` takes one file under `test/` and runs it alone. Mocha runs the file in one process, so the run stays under the 4-worker cap with no flag. The `test` script sets `--timeout 30000`.
 - Lint: oxlint with `oxlint.config.ts`. Format: oxfmt with `oxfmt.config.ts`. Dead code and dependencies: knip with `knip.config.ts`. All of them extend `@antelopejs/tooling-configs`.
-- Type check: `tsc --noEmit` with `tsconfig.json`, which covers `src/` only.
+- Type check: `pnpm run typecheck`, which runs `tsc --noEmit` on `src/`, `test/` (`test/tsconfig.json`) and the root configs (`tsconfig.config.json`).
 
 ## Services
 
