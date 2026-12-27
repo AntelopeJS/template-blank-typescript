@@ -5,7 +5,7 @@ description: How to check a change in AntelopeJS/template-blank-typescript, the 
 
 # Verify template-blank-typescript
 
-CI runs every check on every pull request, and the merge queue runs them again on the merged result. You check only what you changed. `ajs project init` copies every file of this repository except `.git` into a new project, so the checks below also cover what a new project inherits.
+CI runs every check on every pull request, and the merge queue runs them again on the merged result. You check only what you changed. `ajs project init` copies this repository into a new project without `.git`, `.agents`, `.claude/skills` and `renovate.json`, so the checks below also cover what a new project inherits.
 
 ## Setup
 

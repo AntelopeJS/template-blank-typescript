@@ -1,6 +1,6 @@
 # antelopejs-module
 
-An AntelopeJS module in TypeScript, created from the Blank Typescript template (AntelopeJS/template-blank-typescript). `ajs project init` copies every file of the template except `.git` into the new project.
+An AntelopeJS module in TypeScript, created from the Blank Typescript template (AntelopeJS/template-blank-typescript). `ajs project init` copies the template into the new project without `.git`, `.agents`, `.claude/skills` and `renovate.json`.
 
 ## Skills
 
