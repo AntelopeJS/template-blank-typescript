@@ -40,7 +40,7 @@ Do not run these locally. `.github/workflows/ci.yml` calls `AntelopeJS/.github/.
 
 - `pnpm run checks` and the full test suite: the `Node .nvmrc` job, on every pull request and in the merge queue.
 - The pull request title check and the check that the module locks are committed.
-- Windows (`Node .nvmrc on Windows`) and `Stress`: the nightly run, at 02:17 UTC.
+- Windows (`Node .nvmrc on Windows`) and `Stress`: the Sunday run of the 02:17 UTC schedule, and a manual run with `nightly`.
 
 CI does not run the steps that read the npm registry (`dependency:ranges`, `lockfile:module-peers`, `readme:version`, `published:types`). Only `pnpm exec antelopejs-checks --registry` runs them.
 
