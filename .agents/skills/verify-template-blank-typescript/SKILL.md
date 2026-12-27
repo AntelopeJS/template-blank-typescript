@@ -9,7 +9,7 @@ CI runs every check on every pull request, and the merge queue runs them again o
 
 ## Setup
 
-Once per checkout: `pnpm install --frozen-lockfile`. It needs Node 24 (`.nvmrc`) and pnpm 10.34.9 (`packageManager` in `package.json`, through corepack).
+Once per checkout: `pnpm install --frozen-lockfile`. It needs the Node major in `.nvmrc` and the pnpm version that `packageManager` pins in `package.json`. Node 25 and later ship no corepack, so install pnpm yourself.
 
 ## What to run for your change
 
