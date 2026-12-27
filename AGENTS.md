@@ -24,7 +24,7 @@ Every `@antelopejs/*` range stops below the next minor of its floor: `>=0.5.1 <0
 
 ## Guardrails setup
 
-- `pnpm run checks` needs a git repository: its `size`, `suppressions` and `sync:check` steps fail outside one. `ajs project init` creates one unless you decline or pass `--no-git-init`; then run `git init` first.
+- `pnpm run checks` needs a git repository: it stops before its first step outside one. `ajs project init` creates one unless you decline or pass `--no-git-init`; then run `git init` first.
 - `guardrails.suppressions.json` caps the lint directives, `@ts-expect-error` and `SAFETY:` comments; its numbers only go down. Fix the code rather than add a suppression.
 
 <!-- antelopejs-guardrails:start -->
