@@ -19,7 +19,7 @@ Once per checkout: `pnpm install --frozen-lockfile`. It needs the Node major in 
 | `src/` | `pnpm run typecheck`, which runs on the whole project in about a second, then `pnpm test -f test/example.test.ts`. |
 | A test under `test/` | `pnpm run typecheck`, which covers `test/`, then `pnpm test -f test/<name>.test.ts`. |
 | `antelope.test.ts`, `tsconfig*.json`, `src/package.json` | `pnpm test -f test/example.test.ts`: it compiles the module, loads it in the core and runs the test against `dist`. |
-| A dependency in `package.json` | `pnpm install`, commit `pnpm-lock.yaml`, then `pnpm run knip` and `pnpm exec antelopejs-checks --registry`. Keep every `@antelopejs/*` range below the next minor of its floor, as `AGENTS.md` says. |
+| A dependency in `package.json` | `pnpm install`, commit `pnpm-lock.yaml`, then `pnpm run knip` and `pnpm exec antelopejs-checks --registry`. Keep every `@antelopejs/*` range a tilde, as `AGENTS.md` says. |
 | A lint directive, `@ts-expect-error` or `SAFETY:` comment | `pnpm run suppressions`. After you remove one, run `pnpm run suppressions:update` and commit `guardrails.suppressions.json`. |
 | A file `antelopejs-sync` writes (`.github/workflows/ci.yml`, the Guardrails block of `AGENTS.md`, the `scripts` it owns, the tool configs, `guardrails.suppressions.json`) | Nothing by hand. Bump `@antelopejs/tooling-configs`, run `pnpm run sync`, then `pnpm run sync:check`. |
 | `README.md` or another doc | The lint and format row. |
