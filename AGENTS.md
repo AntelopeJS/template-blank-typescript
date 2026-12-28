@@ -8,13 +8,13 @@ The `@antelopejs/core` skills sync into `.claude/skills` and `.agents/skills` on
 
 ## Layout
 
-- `src/index.ts` exports the `construct`, `start`, `stop` and `destroy` lifecycle hooks. `tsc` compiles `src/` into `dist/`, and `antelopeJs.baseUrl` in `package.json` points the runtime at `dist`.
+- `src/index.ts` exports the `construct`, `start`, `stop` and `destroy` lifecycle hooks. `tsc` compiles `src/` into `dist/`, and `main` in `package.json` points the runtime at `dist/index.js`. `antelopeJs.baseUrl` is only the folder that `antelopeJs.paths` resolves against.
 - `package.json` has `"type": "module"` so Node loads the ESM tool configs without a warning. The core `require`s the module, so `src/package.json` (`"type": "commonjs"`, emitted to `dist/package.json` because `tsconfig.json` includes it) keeps `dist` CommonJS.
 - `antelope.config.ts` is written by `ajs project init` and loads the module from the project root. `antelope.test.ts` is the `antelopeJs.test` config. Both name the module `antelopejs-module`: rename it there too when you rename it in `package.json`.
 
 ## Versioning
 
-Every `@antelopejs/*` range stops below the next minor of its floor: `>=0.5.1 <0.6.0` on a 0.x package, `~1.23.3` on a 1.x one. The core loads one copy of each interface and refuses to start a module whose range excludes it, so keep `@antelopejs/interface-core` on the minor `@antelopejs/core` requires. `pnpm exec antelopejs-checks --registry` checks the ranges (step `dependency:ranges`). `pnpm run checks` and CI do not run that step.
+Every `@antelopejs/*` range is a tilde on the minor of its floor, such as `~0.5.1` or `~1.23.3`. The core loads one copy of each interface and refuses to start a module whose range excludes it, so keep `@antelopejs/interface-core` on the minor `@antelopejs/core` requires. `pnpm exec antelopejs-checks --registry` checks the ranges (step `dependency:ranges`). `pnpm run checks` and CI do not run that step; their `sync:check` refuses only some wrong ranges, such as `>=0.5.1 <0.6.0`.
 
 ## Tests
 
