@@ -69,7 +69,7 @@ Using Claude Code or Codex? Install the [AntelopeJS agent skills plugin](https:/
 
 ## Contributing
 
-See [CONTRIBUTING.md](./CONTRIBUTING.md). Run `pnpm install` then `pnpm run checks` before you open a pull request. It runs the typecheck, lint, format, knip, the tests, and the guardrail checks, the same as CI.
+See [the AntelopeJS contributing guide](https://github.com/AntelopeJS/.github/blob/main/CONTRIBUTING.md). Run `pnpm install` then `pnpm run checks` before you open a pull request. It runs the typecheck, lint, format, knip, the tests, and the guardrail checks, the same as CI.
 
 ## Part of AntelopeJS
 

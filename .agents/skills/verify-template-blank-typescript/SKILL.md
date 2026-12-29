@@ -1,6 +1,6 @@
 ---
 name: verify-template-blank-typescript
-description: How to check a change in AntelopeJS/template-blank-typescript, the Blank Typescript module template, before you push it. The command for each kind of change, the tools, the services, how to scope a run to what you touched, and what CI and the merge queue run instead of you. Use after you edit the module, its tests, a config or a doc, before you commit or push.
+description: How to check a change in AntelopeJS/template-blank-typescript, the Blank Typescript module template, before you push it. The command for each kind of change, the services, how to scope a run to what you touched, and what CI and the merge queue run instead of you. Use after you edit the module, its tests, a config or a doc, before you commit or push.
 ---
 
 # Verify template-blank-typescript
@@ -23,12 +23,6 @@ Once per checkout: `pnpm install --frozen-lockfile`. It needs the Node major in 
 | A lint directive, `@ts-expect-error` or `SAFETY:` comment | `pnpm run suppressions`. After you remove one, run `pnpm run suppressions:update` and commit `guardrails.suppressions.json`. |
 | A file `antelopejs-sync` writes (`.github/workflows/ci.yml`, the Guardrails block of `AGENTS.md`, the `scripts` it owns, the tool configs, `guardrails.suppressions.json`) | Nothing by hand. Bump `@antelopejs/tooling-configs`, run `pnpm run sync`, then `pnpm run sync:check`. |
 | `README.md` or another doc | The lint and format row. |
-
-## Tools
-
-- Tests: mocha through `ajs module test` (`@antelopejs/core` from the devDependencies), configured by `antelope.test.ts`. `-f` takes one file under `test/` and runs it alone. Mocha runs the file in one process, so the run stays under the 4-worker cap with no flag. The `test` script sets `--timeout 30000`.
-- Lint: oxlint with `oxlint.config.ts`. Format: oxfmt with `oxfmt.config.ts`. Dead code and dependencies: knip with `knip.config.ts`. All of them extend `@antelopejs/tooling-configs`.
-- Type check: `pnpm run typecheck`, which runs `tsc --noEmit` on `src/`, `test/` (`test/tsconfig.json`) and the root configs (`tsconfig.config.json`).
 
 ## Services
 

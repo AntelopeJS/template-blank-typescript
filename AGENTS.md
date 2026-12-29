@@ -4,7 +4,7 @@ An AntelopeJS module in TypeScript, created from the Blank Typescript template (
 
 ## Skills
 
-The `@antelopejs/core` skills sync into `.claude/skills` and `.agents/skills` on `pnpm install` (run `/antelopejs:sync-skills` in an older project): start with the `antelopejs` skill.
+The `@antelopejs/core` skills sync into `.claude/skills` and `.agents/skills` on `pnpm install`: start with the `antelopejs` skill.
 
 ## Layout
 
@@ -20,7 +20,6 @@ Every `@antelopejs/*` range is a tilde on the minor of its floor, such as `~0.5.
 
 - `pnpm test` runs `ajs module test` with `@antelopejs/core` from the devDependencies: it compiles the module with the project's own `tsc`, run by `node` without `npx` (the `installCommand` of `antelope.test.ts`), loads and starts it, then runs the `*.test.ts` and `*.spec.ts` files under `test/` with mocha against `dist`. `pnpm run checks` runs it.
 - `typecheck` covers `src/`, `test/` (through `test/tsconfig.json`) and the root configs (through `tsconfig.config.json`), so a type error in a test fails `checks`.
-- `knip.config.ts` ignores `@types/mocha` (only the test globals use it) and `mocha` (only `ajs module test` loads it).
 
 ## Guardrails setup
 

@@ -1,13 +1,9 @@
 import assert from "node:assert";
-import { construct, destroy, start, stop } from "../dist/index.js";
+import { GetModuleInfo } from "@antelopejs/interface-core";
 
 describe("antelopejs-module", () => {
-  it("runs a full lifecycle without throwing", () => {
-    assert.doesNotThrow(() => {
-      construct();
-      start();
-      stop();
-      destroy();
-    });
+  it("starts in the test runner", async () => {
+    const info = await GetModuleInfo("antelopejs-module");
+    assert.strictEqual(info.status, "active");
   });
 });
